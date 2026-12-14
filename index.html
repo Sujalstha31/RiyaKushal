@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -1218,7 +1217,7 @@
         },
         invitation: {
           line: "Together with our families, Riya and Kushal invite you to celebrate their wedding.",
-          locationDisplay: "Kathmandu, Nepal",
+          locationDisplay: "Ravimahal, Srijana Chowk, Nepal",
           closing: "Your presence,\nour greatest gift.",
         },
         motion: {
@@ -1235,12 +1234,12 @@
             id: "wedding",
             title: "The Wedding",
             titleNepali: "शुभ विवाह",
-            dateDisplay: "Falgun 25 / March 09",
-            dateNepali: "मंसिर ९ / नोभेम्बर २५",
-            timeDisplay: "9:00 AM onwards",
-            timeNepali: "बिहान ९:०० बजेदेखि",
-            venue: "Ravi Mahal, Srijana Chow",
-            venueNepali: "सिल्भर ओक, बालुवाटार",
+            dateDisplay: "Falgun 26 / March 10",
+            dateNepali: "फाल्गुन २६ / मार्च १०",
+            timeDisplay: "8:30 AM onwards",
+            timeNepali: "बिहान ८:३० बजेदेखि",
+            venue: "Ravi Mahal, Srijana Chowk",
+            venueNepali: "रवि महल, सृजना चोक",
             address: "",
             addressNepali: "",
             description:
@@ -1252,12 +1251,12 @@
             id: "reception",
             title: "Reception",
             titleNepali: "प्रतिभोज",
-            dateDisplay: "Mangsir 11 / November 27",
-            dateNepali: "मंसिर ११ / नोभेम्बर २७",
+            dateDisplay: "Falgun 25 / March 09",
+            dateNepali: "फाल्गुन २५ / मार्च ९",
             timeDisplay: "6:00 PM onwards",
             timeNepali: "साँझ ६:०० बजेदेखि",
-            venue: "Hotel Shankar",
-            venueNepali: "होटल शङ्कर",
+            venue: "रवि महल, सृजना चोक",
+            venueNepali: "रवि महल, सृजना चोक",
             address: "",
             addressNepali: "",
             description:
@@ -8865,6 +8864,17 @@ gl_FragColor=vec4(color,1.);
           front.c.drawImage(engraving, 0, 0, W, H);
           flap.c.drawImage(engraving, 0, 0, W, H);
           const card = config.nepaliCard;
+          const nmc = nameLayout(front.c, config, {
+            x1: 250,
+            x2: 840,
+            s1: 108,
+            s2: 116,
+            sa: 86,
+            min: 500,
+            max: 700,
+            target: 540,
+            cap: 600,
+          });
           const coverLayout = card
             ? [
                 [
@@ -8907,9 +8917,9 @@ gl_FragColor=vec4(color,1.);
             : [
                 [
                   config.couple.first,
-                  250,
+                  nmc.x1,
                   900,
-                  108,
+                  nmc.s1,
                   "Federo",
                   620,
                   "left",
@@ -8917,12 +8927,23 @@ gl_FragColor=vec4(color,1.);
                   1.9,
                   false,
                 ],
-                ["&", 640, 1035, 86, "Federo", 180, "center", 1.65, 1.3, false],
+                [
+                  "&",
+                  nmc.xa,
+                  1035,
+                  nmc.sa,
+                  "Federo",
+                  180,
+                  "center",
+                  1.65,
+                  1.3,
+                  false,
+                ],
                 [
                   config.couple.second,
-                  840,
+                  nmc.x2,
                   1165,
-                  116,
+                  nmc.s2,
                   "Federo",
                   640,
                   "right",
@@ -9255,7 +9276,7 @@ gl_FragColor=vec4(color,1.);
           }
           at(
             c,
-            "a new chapter begins",
+            "To celebrate our love",
             315,
             1095,
             47,
@@ -9265,6 +9286,32 @@ gl_FragColor=vec4(color,1.);
           );
         }
 
+        function nameLayout(ctx, config, p) {
+          const w = (value, size) => {
+            ctx.save();
+            ctx.font = `400 ${size}px "Federo"`;
+            ctx.letterSpacing = "0px";
+            const width = ctx.measureText(value).width;
+            ctx.restore();
+            return width;
+          };
+          const w1 = w(config.couple.first, p.s1),
+            w2 = w(config.couple.second, p.s2),
+            big = Math.max(w1, w2, 1);
+          const k = Math.max(1, Math.min(1.35, p.target / big, p.cap / big));
+          const xa = Math.max(
+            p.min,
+            Math.min(p.max, (p.x1 + w1 * k + p.x2 - w2 * k) / 2)
+          );
+          return {
+            x1: p.x1,
+            x2: p.x2,
+            s1: p.s1 * k,
+            s2: p.s2 * k,
+            sa: p.sa * k,
+            xa,
+          };
+        }
         function union(c, config, language) {
           text(
             c,
@@ -9278,14 +9325,34 @@ gl_FragColor=vec4(color,1.);
             0,
             650
           );
-          at(c, config.couple.first, 230, 535, 107, "Federo", SPRING.ink, 650);
-          at(c, "&", 570, 665, 78, "Federo", SPRING.gold, 150, "center");
+          const nmu = nameLayout(c, config, {
+            x1: 230,
+            x2: 845,
+            s1: 107,
+            s2: 114,
+            sa: 78,
+            min: 480,
+            max: 640,
+            target: 540,
+            cap: 600,
+          });
+          at(
+            c,
+            config.couple.first,
+            nmu.x1,
+            535,
+            nmu.s1,
+            "Federo",
+            SPRING.ink,
+            650
+          );
+          at(c, "&", nmu.xa, 665, nmu.sa, "Federo", SPRING.gold, 150, "center");
           at(
             c,
             config.couple.second,
-            845,
+            nmu.x2,
             790,
-            114,
+            nmu.s2,
             "Federo",
             SPRING.ink,
             650,
