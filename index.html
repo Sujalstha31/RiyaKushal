@@ -1218,7 +1218,7 @@
         invitation: {
           line: "Together with our families, Riya and Kushal invite you to celebrate their wedding.",
           locationDisplay: "Ravimahal, Srijana Chowk, Pokhara",
-          closing: "Your presence,\nour greatest gift.",
+          closing: "Your presence is valued",
         },
         motion: {
           openingDuration: 5200,
@@ -1230,23 +1230,6 @@
           url: null,
         },
         events: [
-          {
-            id: "wedding",
-            title: "The Wedding",
-            titleNepali: "शुभ विवाह",
-            dateDisplay: "Falgun 26 / March 10",
-            dateNepali: "फाल्गुन २६ / मार्च १०",
-            timeDisplay: "8:30 AM onwards",
-            timeNepali: "बिहान ८:३० बजेदेखि",
-            venue: "Ravi Mahal, Srijana Chowk",
-            venueNepali: "रवि महल, सृजना चोक",
-            address: "",
-            addressNepali: "",
-            description:
-              "Join us as we begin our life together, surrounded by family and loved ones.",
-            descriptionNepali:
-              "परिवार र आफन्तजनको उपस्थितिमा हामी नयाँ जीवन सुरु गर्दैछौँ।",
-          },
           {
             id: "reception",
             title: "Reception",
@@ -1263,6 +1246,23 @@
               "An evening of dinner, music and blessings to celebrate the beginning of our journey.",
             descriptionNepali:
               "हाम्रो यात्राको सुरुवात मनाउन भोज, सङ्गीत र आशीर्वादको साँझ।",
+          },
+          {
+            id: "wedding",
+            title: "The Wedding",
+            titleNepali: "शुभ विवाह",
+            dateDisplay: "Falgun 26 / March 10",
+            dateNepali: "फाल्गुन २६ / मार्च १०",
+            timeDisplay: "8:30 AM onwards",
+            timeNepali: "बिहान ८:३० बजेदेखि",
+            venue: "Ravi Mahal, Srijana Chowk",
+            venueNepali: "रवि महल, सृजना चोक",
+            address: "",
+            addressNepali: "",
+            description:
+              "Join us as we begin our life together, surrounded by family and loved ones.",
+            descriptionNepali:
+              "परिवार र आफन्तजनको उपस्थितिमा हामी नयाँ जीवन सुरु गर्दैछौँ।",
           },
         ],
       };
@@ -9218,6 +9218,27 @@ gl_FragColor=vec4(color,1.);
           }
         }
 
+        function atc(c, value, x, y, size, font, color, maxWidth) {
+          at(c, value, x, y, size, font, color, maxWidth, "center");
+        }
+        function balance(value) {
+          if (value.includes("\n") || value.length <= 16) return value;
+          const words = value.split(" ");
+          if (words.length < 2) return value;
+          let best = 1,
+            diff = 1e9;
+          for (let i = 1; i < words.length; i++) {
+            const a = words.slice(0, i).join(" ").length,
+              b = words.slice(i).join(" ").length;
+            if (Math.abs(a - b) < diff) {
+              diff = Math.abs(a - b);
+              best = i;
+            }
+          }
+          return (
+            words.slice(0, best).join(" ") + "\n" + words.slice(best).join(" ")
+          );
+        }
         function blessing(c, config, language) {
           text(
             c,
@@ -9230,38 +9251,34 @@ gl_FragColor=vec4(color,1.);
             600
           );
           if (language === "np") {
-            block(
+            lines(
               c,
               "परिवारजनको\nआशीर्वादसहित",
-              265,
               555,
               70,
               "Tiro Devanagari Hindi",
               SPRING.ink,
-              112,
-              600
+              112
             );
-            at(
+            text(
               c,
               "With the blessings of our families",
-              265,
               840,
               34,
               "Federo",
               SPRING.muted,
-              600
+              0,
+              640
             );
           } else {
-            block(
+            lines(
               c,
               "With the\nblessings of\nour families",
-              260,
               535,
               80,
               "Federo",
               SPRING.ink,
-              112,
-              650
+              112
             );
             text(
               c,
@@ -9274,15 +9291,14 @@ gl_FragColor=vec4(color,1.);
               650
             );
           }
-          at(
+          lines(
             c,
-            "To celebrate our love",
-            315,
-            1095,
+            balance("As We Begin Our Forever Together"),
+            1040,
             47,
             "Federo",
             SPRING.rose,
-            600
+            66
           );
         }
 
@@ -9315,9 +9331,7 @@ gl_FragColor=vec4(color,1.);
         function union(c, config, language) {
           text(
             c,
-            language === "np"
-              ? "हाम्रो जीवनको सुन्दर सुरुवात"
-              : "TOGETHER WITH OUR FAMILIES",
+            language === "np" ? "A Tale of two Hearts" : "A Tale of two hearts",
             370,
             language === "np" ? 28 : 23,
             language === "np" ? "Tiro Devanagari Hindi" : "Barlow",
@@ -9368,50 +9382,23 @@ gl_FragColor=vec4(color,1.);
             0,
             640
           );
-          const date =
-            language === "np"
-              ? config.primaryEvent.dateNepali
-              : config.primaryEvent.dateDisplay;
-          at(
-            c,
-            date,
-            245,
-            1120,
-            29,
-            language === "np" ? "Tiro Devanagari Hindi" : "Barlow",
-            SPRING.ink,
-            600
-          );
-          at(
-            c,
-            language === "np"
-              ? "काठमाडौँ, नेपाल"
-              : config.invitation.locationDisplay,
-            835,
-            1200,
-            29,
-            language === "np" ? "Tiro Devanagari Hindi" : "Barlow",
-            SPRING.ink,
-            360,
-            "right"
-          );
         }
 
         function celebrations(c, config, language) {
-          at(
+          atc(
             c,
             language === "np" ? "उत्सवका पलहरू" : "The celebrations",
-            240,
+            540,
             365,
             language === "np" ? 49 : 70,
             language === "np" ? "Tiro Devanagari Hindi" : "Federo",
             SPRING.ink,
             640
           );
-          at(
+          atc(
             c,
             language === "np" ? "THE CELEBRATIONS" : "उत्सवका पलहरू",
-            245,
+            540,
             455,
             language === "np" ? 23 : 30,
             language === "np" ? "Barlow" : "Tiro Devanagari Hindi",
@@ -9493,73 +9480,49 @@ gl_FragColor=vec4(color,1.);
 
         function forever(c, config, language) {
           text(c, "WITH LOVE, ALWAYS", 355, 25, "Barlow", SPRING.rose, 2, 620);
+          const closing = balance(config.invitation.closing);
           if (language === "np") {
-            block(
+            lines(
               c,
               "यहाँको उपस्थितिले\nहाम्रो खुसी पूर्ण हुनेछ।",
-              260,
               555,
               50,
               "Tiro Devanagari Hindi",
               SPRING.ink,
-              100,
-              610
+              100
             );
-            block(
-              c,
-              config.invitation.closing,
-              265,
-              820,
-              43,
-              "Federo",
-              SPRING.muted,
-              72,
-              610
-            );
+            lines(c, closing, 820, 43, "Federo", SPRING.muted, 72);
           } else {
-            block(
-              c,
-              config.invitation.closing,
-              255,
-              550,
-              66,
-              "Federo",
-              SPRING.ink,
-              105,
-              650
-            );
-            block(
+            lines(c, closing, 550, 66, "Federo", SPRING.ink, 105);
+            lines(
               c,
               "यहाँको उपस्थितिले\nहाम्रो खुसी पूर्ण हुनेछ।",
-              270,
               830,
               32,
               "Tiro Devanagari Hindi",
               SPRING.rose,
-              61,
-              600
+              61
             );
           }
-          at(
+          text(
             c,
             config.couple.monogram,
-            810,
             1030,
             59,
             "Federo",
             SPRING.gold,
-            220,
-            "right"
+            0,
+            220
           );
-          at(
+          text(
             c,
-            language === "np" ? "सधैँको साथ, आजबाट" : "forever begins with you",
-            270,
+            language === "np" ? "सधैँको साथ, आजबाट" : "Forever begins with you",
             1140,
             language === "np" ? 29 : 40,
             language === "np" ? "Tiro Devanagari Hindi" : "Federo",
             SPRING.rose,
-            600
+            0,
+            640
           );
         }
 
