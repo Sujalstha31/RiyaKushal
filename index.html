@@ -9262,7 +9262,7 @@ gl_FragColor=vec4(color,1.);
             );
             text(
               c,
-              "With the blessings of our families",
+              "With the blessings Of Our families",
               840,
               34,
               "Federo",
@@ -9271,14 +9271,8 @@ gl_FragColor=vec4(color,1.);
               640
             );
           } else {
-            lines(
-              c,
-              "With the\nblessings of\nour families",
-              535,
-              80,
-              "Federo",
-              SPRING.ink,
-              112
+            ["With the blessings", "Of", "Our families"].forEach((line, i) =>
+              text(c, line, 535 + i * 108, 72, "Federo", SPRING.ink, 0, 880)
             );
             text(
               c,
@@ -9331,7 +9325,7 @@ gl_FragColor=vec4(color,1.);
         function union(c, config, language) {
           text(
             c,
-            language === "np" ? "A Tale of two Hearts" : "A Tale of two hearts",
+            language === "np" ? "A Tale Of Two Hearts" : "A Tale Of Two Hearts",
             370,
             language === "np" ? 28 : 23,
             language === "np" ? "Tiro Devanagari Hindi" : "Barlow",
@@ -9479,7 +9473,7 @@ gl_FragColor=vec4(color,1.);
         }
 
         function forever(c, config, language) {
-          text(c, "WITH LOVE, ALWAYS", 355, 25, "Barlow", SPRING.rose, 2, 620);
+          text(c, "", 355, 25, "Barlow", SPRING.rose, 2, 620);
           const closing = balance(config.invitation.closing);
           if (language === "np") {
             lines(
